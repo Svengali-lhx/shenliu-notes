@@ -1,0 +1,85 @@
+.interactive-index {
+  --panel-x: 50%;
+  --panel-y: 50%;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  transform: perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transform-style: preserve-3d;
+  transition:
+    transform 420ms ease,
+    box-shadow 300ms ease;
+  will-change: transform;
+}
+
+.interactive-index::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at var(--panel-x) var(--panel-y),
+      rgba(0, 0, 0, 0.1),
+      transparent 34%
+    ),
+    linear-gradient(
+      120deg,
+      transparent,
+      rgba(255, 255, 255, 0.28),
+      transparent
+    );
+  opacity: 0;
+  transition: opacity 420ms ease;
+}
+
+.interactive-index:hover::after {
+  opacity: 1;
+}
+
+.interactive-index > * {
+  position: relative;
+  z-index: 1;
+}
+
+.index-row {
+  --shift-x: 0px;
+  --shift-y: 0px;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+  padding: 1rem 0;
+  transform: translate3d(var(--shift-x), var(--shift-y), 0);
+  transition:
+    transform 360ms ease,
+    border-color 260ms ease;
+}
+
+.index-row:last-child {
+  border-bottom: 0;
+}
+
+.index-row:hover {
+  border-color: rgba(17, 17, 17, 0.18);
+}
+
+.dark-mode .interactive-index::after {
+  background:
+    radial-gradient(
+      circle at var(--panel-x) var(--panel-y),
+      rgba(255, 255, 255, 0.14),
+      transparent 34%
+    ),
+    linear-gradient(
+      120deg,
+      transparent,
+      rgba(255, 255, 255, 0.1),
+      transparent
+    );
+}
+
+.dark-mode .index-row {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .index-row:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
